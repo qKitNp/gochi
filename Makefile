@@ -53,7 +53,7 @@ endif
 BUILD_PROPS := $(if $(strip $(EXTRA_DEFINES)),--build-property "build.extra_flags=$(EXTRA_DEFINES)",)
 
 .PHONY: build db flash upload erase monitor flash-monitor ports format format-check clean
-.PHONY: test-led test-oled test-buzzer test-mpu
+.PHONY: test-led test-oled test-buzzer test-mpu print-hello print-amaze
 
 ## build         — compile the sketch
 build:
@@ -150,6 +150,16 @@ test-led:
 test-oled:
 	$(ARDUINO) compile --fqbn $(FQBN) $(BUILD_PROPS) --build-path firmware/tests/oled/build firmware/tests/oled
 	$(ARDUINO) upload  --fqbn $(FQBN) --port $(PORT) --input-dir firmware/tests/oled/build firmware/tests/oled
+
+## print-hello    — compile + flash a sketch that prints Hello on the OLED
+print-hello:
+	$(ARDUINO) compile --fqbn $(FQBN) $(BUILD_PROPS) --build-path firmware/tests/print_hello/build firmware/tests/print_hello
+	$(ARDUINO) upload  --fqbn $(FQBN) --port $(PORT) --input-dir firmware/tests/print_hello/build firmware/tests/print_hello
+
+## print-amaze    — compile + flash a sketch that prints amaze on three lines
+print-amaze:
+	$(ARDUINO) compile --fqbn $(FQBN) $(BUILD_PROPS) --build-path firmware/tests/print_amaze/build firmware/tests/print_amaze
+	$(ARDUINO) upload  --fqbn $(FQBN) --port $(PORT) --input-dir firmware/tests/print_amaze/build firmware/tests/print_amaze
 
 ## test-buzzer    — compile + flash the buzzer bring-up test
 test-buzzer:
